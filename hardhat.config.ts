@@ -12,7 +12,6 @@ import "@nomicfoundation/hardhat-chai-matchers";
 import "@nomicfoundation/hardhat-ignition-ethers";
 
 
-
 dotenv.config();
 
 const config: HardhatUserConfig = {
@@ -31,13 +30,33 @@ const config: HardhatUserConfig = {
       },
       gasPrice: 2000000000,
       gasMultiplier: 1.5,
+    },
+    ecm: {
+      url: "https://rpc.testnet.ecmscan.io",
+      accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
+      chainId: 1124,
     }
   },
+
   etherscan: {
-    apiKey: process.env.ETHERSCAN_API_KEY,
+    enabled: true,
+    apiKey: {
+      ecm: "abc"
+    },
+    customChains: [
+      {
+        network: "ecm",
+        chainId: 1124,
+        urls: {
+          apiURL: "https://explorer.testnet.ecmscan.io/api/v1",
+          browserURL: "https://explorer.testnet.ecmscan.io",
+        }
+      }
+    ]
   },
-  sourcify:{
-    enabled: true
+
+  ignition: {
+    requiredConfirmations: 1
   }
 };
 

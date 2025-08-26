@@ -9,9 +9,9 @@
     "test": "hardhat test",
     "test:logs": "hardhat test --trace",
     "watch": "hardhat watch compilation",
-    "deploy:network": "hardhat ignition deploy ignition/modules/vesting.ts --deployment-id sepolia-deployment-v1 --network",
+    "deploy:network": "hardhat ignition deploy ignition/modules/vesting.ts --deployment-id ecm-deployment-v1 --network",
     "deploy:verify": "hardhat ignition deploy ignition/modules/vesting.ts --verify --network ",
-    "verify:network": "hardhat ignition verify sepolia-deployment-v1 --include-unrelated-contracts --network"
+    "verify:network": "hardhat ignition verify ecm-deployment-v1 --include-unrelated-contracts --network"
   },
   "author": "salmanbao <salmancodez@gmail.com>",
   "license": "MIT",
